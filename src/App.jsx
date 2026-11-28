@@ -16,11 +16,47 @@ import { usePaging } from "./state/usePaging";
 import { useSort } from "./state/useSort";
 
 export default function App() {
+
+
   const { products, setProducts, error, setError } = useCatalog();
-  const { sorted, key, choose } = useSort(products);
-  const { page, setPage, pageCount, rows } = usePaging(sorted);
-  const [editing, setEditing] = useState(null);
-  const [openMovie, setOpenMovie] = useState(null);
+
+const [editing, setEditing] = useState(null);
+const [openMovie, setOpenMovie] = useState(null);
+const [searchTerm, setSearchTerm] = useState("");
+
+const { sorted, key, choose } = useSort(products);
+
+const filteredMovies = Array.isArray(sorted)
+  ? sorted.filter((movie) =>
+      movie.title.toLowerCase().includes(searchTerm.toLowerCase())
+    )
+  : [];
+
+const { page, setPage, pageCount, rows } = usePaging(filteredMovies);
+// console.log("PRODUCTS:", products);
+// console.log("ROWS:", rows);
+// console.log("FIRST ROW:", rows[0]);
+
+
+//   const { products, setProducts, error, setError } = useCatalog();
+//   const { sorted, key, choose } = useSort(products);
+
+
+
+// const filteredMovies = sorted.filter((movie) =>
+//   movie.name.toLowerCase().includes(searchTerm.toLowerCase())
+// );
+
+
+
+//   const { page, setPage, pageCount, rows } = usePaging(sorted);
+//   const [editing, setEditing] = useState(null);
+//   const [openMovie, setOpenMovie] = useState(null);
+
+
+//   const [searchTerm, setSearchTerm] = useState("");
+
+
   const loaded = Array.isArray(products);
 
   return (
@@ -45,9 +81,24 @@ export default function App() {
         <section className="live">
           <div className="live-head">
             <h2>{loaded ? "Live shows" : "Live shows wait for the request"}</h2>
-            <CatalogToolbar sortKey={key} onChoose={choose} />
+
+
+
+            {/* <CatalogToolbar sortKey={key} onChoose={choose} /> */}
+
+            <CatalogToolbar
+  sortKey={key}
+  onChoose={choose}
+  searchTerm={searchTerm}
+  onSearch={setSearchTerm}
+/>
+
+
           </div>
-          <CategoryStats movies={sorted} />
+          {/* <CategoryStats movies={sorted} /> */}
+
+          <CategoryStats movies={filteredMovies} />
+
           <CatalogTable
             rows={loaded ? rows : []}
             onEdit={setEditing}

@@ -208,3 +208,15 @@ input:focus {
   .detail { grid-template-columns: 1fr; }
   .detail .poster { width: 140px; height: 206px; }
 }
+
+
+
+.search-input {
+  padding: 10px 14px;
+  width: 250px;
+  border: 1px solid red;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+
