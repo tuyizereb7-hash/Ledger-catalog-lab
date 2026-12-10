@@ -63,7 +63,9 @@ export function ChatBot() {
 
   return (
     <div className="chat-box">
+    <h1>Marquee</h1>
       <h2>🤖 🔥 Bosco AI Assistant</h2>
+
 
       <div className="chat-answer">
         {messages.map((msg, index) => (
