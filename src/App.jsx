@@ -14,6 +14,7 @@ import { StaticPreview } from "./components/StaticPreview";
 import { useCatalog } from "./state/useCatalog";
 import { usePaging } from "./state/usePaging";
 import { useSort } from "./state/useSort";
+import { ChatBot } from "./components/ChatBot";
 
 export default function App() {
 
@@ -33,31 +34,10 @@ const filteredMovies = Array.isArray(sorted)
   : [];
 
 const { page, setPage, pageCount, rows } = usePaging(filteredMovies);
-// console.log("PRODUCTS:", products);
-// console.log("ROWS:", rows);
-// console.log("FIRST ROW:", rows[0]);
-
-
-//   const { products, setProducts, error, setError } = useCatalog();
-//   const { sorted, key, choose } = useSort(products);
-
-
-
-// const filteredMovies = sorted.filter((movie) =>
-//   movie.name.toLowerCase().includes(searchTerm.toLowerCase())
-// );
-
-
-
-//   const { page, setPage, pageCount, rows } = usePaging(sorted);
-//   const [editing, setEditing] = useState(null);
-//   const [openMovie, setOpenMovie] = useState(null);
-
-
-//   const [searchTerm, setSearchTerm] = useState("");
-
 
   const loaded = Array.isArray(products);
+  console.log("PAGE:", page);
+console.log("PAGE COUNT:", pageCount);
 
   return (
     <AppShell>
@@ -84,7 +64,7 @@ const { page, setPage, pageCount, rows } = usePaging(filteredMovies);
 
 
 
-            {/* <CatalogToolbar sortKey={key} onChoose={choose} /> */}
+           
 
             <CatalogToolbar
   sortKey={key}
@@ -104,11 +84,29 @@ const { page, setPage, pageCount, rows } = usePaging(filteredMovies);
             onEdit={setEditing}
             onOpen={setOpenMovie}
           />
+
           <PaginationBar page={page} pageCount={pageCount} onPage={setPage} />
         </section>
 
-        <MovieForm setMovies={setProducts} setError={setError} />
+        {/* <MovieForm setMovies={setProducts} setError={setError} />
+        <ChatBot /> */}
+
+
+        <div className="bottom-layout">
+  <div className="add-show-section">
+    <MovieForm setMovies={setProducts} setError={setError} />
+  </div>
+
+  <div className="chat-section">
+    <ChatBot />
+  </div>
+</div>
+
+
+
+
       </main>
+  
       <SiteFooter />
       <EditDialog
         movie={editing}

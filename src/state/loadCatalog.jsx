@@ -5,7 +5,6 @@
 
 
 
-
 export async function loadCatalog() {
   const response = await fetch("https://api.tvmaze.com/shows");
 
@@ -18,12 +17,10 @@ export async function loadCatalog() {
   return data.slice(0, 100).map((show) => ({
     id: show.id,
     title: show.name,
-    year: show.premiered
-      ? show.premiered.split("-")[0]
-      : "Unknown",
+    year: show.premiered,
     genres: show.genres,
-    rating: show.rating?.average || 0,
-    image: show.image?.medium || "",
-    summary: show.summary || "No description available",
+    rating: show.rating.average,
+    image: show.image?.medium,
+    summary: show.summary,
   }));
 }
